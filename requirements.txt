@@ -1,0 +1,10 @@
+# PyTorch CUDA 12.8 surumu icin once su komut calistirilmalidir:
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# Ekran karti yoksa ayni satir --index-url olmadan calistirilabilir (CPU surumu).
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.4.6
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pillow==13.0.0

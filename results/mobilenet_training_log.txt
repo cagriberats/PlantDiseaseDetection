@@ -1,0 +1,32 @@
+Kullanilan cihaz: cuda
+GPU: NVIDIA GeForce RTX 4050 Laptop GPU
+Sinif sayisi: 38
+Train goruntu sayisi: 39238
+Validation goruntu sayisi: 4358
+
+MobileNetV2 egitimi basliyor...
+
+Epoch [1/10] lr: 1.0e-03 | Train Loss: 0.4858 Acc: 87.73% | Val Loss: 0.1726 Acc: 94.95% | Sure: 105 sn
+  En iyi model kaydedildi.
+Epoch [2/10] lr: 1.0e-03 | Train Loss: 0.2093 Acc: 93.59% | Val Loss: 0.1393 Acc: 95.48% | Sure: 44 sn
+  En iyi model kaydedildi.
+Asama 2: tum katmanlar egitime acildi.
+Epoch [3/10] lr: 1.0e-04 | Train Loss: 0.0966 Acc: 96.86% | Val Loss: 0.0381 Acc: 98.67% | Sure: 89 sn
+  En iyi model kaydedildi.
+Epoch [4/10] lr: 1.0e-04 | Train Loss: 0.0435 Acc: 98.52% | Val Loss: 0.0340 Acc: 98.83% | Sure: 85 sn
+  En iyi model kaydedildi.
+Epoch [5/10] lr: 1.0e-04 | Train Loss: 0.0303 Acc: 99.00% | Val Loss: 0.0323 Acc: 98.99% | Sure: 79 sn
+  En iyi model kaydedildi.
+Epoch [6/10] lr: 1.0e-04 | Train Loss: 0.0259 Acc: 99.16% | Val Loss: 0.0206 Acc: 99.27% | Sure: 80 sn
+  En iyi model kaydedildi.
+Epoch [7/10] lr: 1.0e-04 | Train Loss: 0.0221 Acc: 99.27% | Val Loss: 0.0177 Acc: 99.40% | Sure: 79 sn
+  En iyi model kaydedildi.
+Epoch [8/10] lr: 1.0e-04 | Train Loss: 0.0242 Acc: 99.20% | Val Loss: 0.0270 Acc: 99.22% | Sure: 83 sn
+Epoch [9/10] lr: 1.0e-04 | Train Loss: 0.0158 Acc: 99.47% | Val Loss: 0.0206 Acc: 99.43% | Sure: 89 sn
+  En iyi model kaydedildi.
+Epoch [10/10] lr: 5.0e-05 | Train Loss: 0.0073 Acc: 99.76% | Val Loss: 0.0166 Acc: 99.61% | Sure: 86 sn
+  En iyi model kaydedildi.
+
+Egitim tamamlandi. En iyi Validation Accuracy: 99.61%
+Model: C:\Users\Çağrı\Desktop\PlantDiseaseDetection\models\best_mobilenet_model.pth
+En yuksek VRAM: 1320 MB

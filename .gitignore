@@ -1,0 +1,10 @@
+# Sanal ortam ve Python onbellegi (her bilgisayarda yeniden olusturulur)
+venv/
+__pycache__/
+*.pyc
+
+# Veri seti cok buyuk ve kendi GitHub deposu var (README'deki adimlara bakin)
+PlantVillage-Dataset/
+
+# Word'un actigi gecici dosyalar
+~$*

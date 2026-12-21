@@ -1,0 +1,21 @@
+model,gercek,tahmin,adet,gercek_sinif_yuzdesi
+Custom CNN,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Northern_Leaf_Blight,37,34.57943925233645
+Custom CNN,Tomato___Early_blight,Tomato___Target_Spot,24,11.162790697674419
+Custom CNN,Tomato___Early_blight,Tomato___Late_blight,18,8.372093023255815
+Custom CNN,Raspberry___healthy,Grape___healthy,15,9.25925925925926
+Custom CNN,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Bacterial_spot,14,1.2727272727272727
+Custom CNN,Tomato___Target_Spot,Tomato___Spider_mites Two-spotted_spider_mite,14,4.861111111111111
+Custom CNN,Tomato___Tomato_Yellow_Leaf_Curl_Virus,Tomato___Spider_mites Two-spotted_spider_mite,14,1.2727272727272727
+Custom CNN,Tomato___Late_blight,Potato___Late_blight,11,2.933333333333333
+Custom CNN,Potato___Late_blight,Tomato___Late_blight,7,3.30188679245283
+Custom CNN,Raspberry___healthy,Strawberry___healthy,7,4.320987654320987
+MobileNetV2,Grape___healthy,Grape___Leaf_blight_(Isariopsis_Leaf_Spot),5,5.0
+MobileNetV2,Corn_(maize)___Northern_Leaf_Blight,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,5,2.272727272727273
+MobileNetV2,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,Corn_(maize)___Northern_Leaf_Blight,4,3.7383177570093458
+MobileNetV2,Grape___Black_rot,Grape___Esca_(Black_Measles),3,1.7857142857142858
+MobileNetV2,Raspberry___healthy,Cherry_(including_sour)___healthy,2,1.2345679012345678
+MobileNetV2,Tomato___Late_blight,Tomato___Leaf_Mold,2,0.5333333333333333
+MobileNetV2,Tomato___Early_blight,Tomato___Target_Spot,2,0.9302325581395349
+MobileNetV2,Tomato___Late_blight,Tomato___Early_blight,2,0.5333333333333333
+MobileNetV2,Potato___Late_blight,Tomato___Late_blight,2,0.9433962264150944
+MobileNetV2,Tomato___Bacterial_spot,Tomato___Target_Spot,2,0.45871559633027525
