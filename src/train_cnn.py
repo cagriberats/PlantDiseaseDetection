@@ -9,7 +9,7 @@ from plant_dataset import create_dataloaders
 from train_utils import DEVICE, fit, set_seed
 
 
-# Egitim ayarlari
+
 BATCH_SIZE = 32
 EPOCHS = 10
 LEARNING_RATE = 0.001
@@ -24,7 +24,6 @@ def main():
     if DEVICE.type == "cuda":
         print("GPU:", torch.cuda.get_device_name(0))
 
-    # Test kumesi egitimde kullanilmaz
     train_loader, val_loader, _, classes = create_dataloaders(batch_size=BATCH_SIZE)
 
     print("Sinif sayisi:", len(classes))
@@ -36,7 +35,7 @@ def main():
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.Adam(model.parameters(), lr=LEARNING_RATE)
 
-    # Validation loss 1 epoch'tan uzun sure iyilesmezse lr yariya iner
+    # validation loss 1 epochtan sonra iyilesmezse lr yariya iner
     scheduler = optim.lr_scheduler.ReduceLROnPlateau(
         optimizer, mode="min", factor=0.5, patience=1
     )

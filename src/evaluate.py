@@ -1,14 +1,4 @@
-"""
-Egitilmis iki modeli RESMI TEST kumesinde degerlendirir ve karsilastirir.
-Calistirma: python src/evaluate.py
 
-results/ altina yazilanlar:
-  model_comparison.csv / .png   genel metrikler
-  per_class_f1.csv / .png       sinif bazinda F1
-  confusion_matrix_<model>.png  karisiklik matrisleri
-  top_confusions.csv            en cok karistirilan sinif ciftleri
-  test_predictions.csv          her goruntunun tahmini
-"""
 
 import json
 import time
@@ -40,11 +30,10 @@ INK, MUTED, GRID = "#191919", "#666666", "#e7e7e7"
 
 
 def load_model(key, classes):
-    """En iyi validation sonucundaki agirliklari yukler."""
+    "en iyi validation accuracye sahip modelin ağırlıklarını yükler ve sınıf sırasını doğrular"
     checkpoint = torch.load(
         MODEL_DIR / f"best_{key}_model.pth", map_location=DEVICE, weights_only=True
     )
-    # Sinif sirasi farkli olsaydi etiketler yanlis yorumlanirdi
     assert checkpoint["classes"] == classes
 
     model = MODELS[key][1](len(classes))
@@ -54,7 +43,7 @@ def load_model(key, classes):
 
 @torch.inference_mode()
 def predict(model, loader):
-    """Kume icin gercek etiketleri ve tahminleri dondurur."""
+    
     labels, predictions = [], []
 
     for images, batch_labels in loader:
@@ -68,7 +57,7 @@ def predict(model, loader):
 
 @torch.inference_mode()
 def measure_speed(model, repeats=100):
-    """Tek goruntu icin ortalama tahmin suresi (ms); goruntu okuma haric."""
+    "modelin hızını ölçer (ms/görüntü)"
     image = torch.randn(1, 3, 224, 224, device=DEVICE)
 
     def sync():
@@ -102,10 +91,7 @@ def find_related_test_images(test_data):
 
 
 def compute_metrics(labels, predictions):
-    """
-    Macro ortalama: her sinif esit agirlikli. Sinif boyutlari cok farkli
-    oldugu icin accuracy'nin gizleyebilecegi zayif siniflari gosterir.
-    """
+  
     precision, recall, f1, _ = precision_recall_fscore_support(
         labels, predictions, average="macro", zero_division=0
     )

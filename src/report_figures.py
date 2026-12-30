@@ -66,7 +66,7 @@ def clean(ax):
 
 
 def plot_samples():
-    """Test kumesinden sinif basina bir ornek (sabit seed ile secilir)."""
+    
     names = [
         "Tomato___healthy", "Tomato___Early_blight", "Tomato___Target_Spot",
         "Apple___Apple_scab", "Grape___Black_rot", "Potato___Late_blight",
@@ -115,7 +115,6 @@ def plot_curves():
 
 
 def plot_weakest_classes(count=10):
-    """Ozgun modelin en dusuk F1 aldigi siniflar."""
     data = pd.read_csv(RESULT_DIR / "per_class_f1.csv").nsmallest(count, "cnn")[::-1]
     y = np.arange(count)
 
@@ -136,7 +135,6 @@ def plot_weakest_classes(count=10):
 
 
 def plot_confusion_detail():
-    """Ozgun modelin misir ve domates siniflarindaki karisiklik matrisi."""
     data = pd.read_csv(RESULT_DIR / "test_predictions.csv")
     classes = sorted(c for c in data.class_name.unique() if c.startswith(("Corn", "Tomato")))
     counts = pd.crosstab(data.class_name, data.prediction_cnn).reindex(

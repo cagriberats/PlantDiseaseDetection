@@ -25,18 +25,14 @@ USE_AMP = DEVICE.type == "cuda"
 
 
 def set_seed(seed=42):
-    """Rastgeleligi sabitler; deneyler birbirine yakin sonuclarla tekrarlanir."""
+    #başlangıç değrinde rastgeleligi sabitler
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
 
 
 def run_epoch(model, loader, criterion, optimizer=None, scaler=None):
-    """
-    Veri kumesinin uzerinden bir kez gecer.
-    optimizer verilirse egitim, verilmezse yalnizca degerlendirme yapar.
-    Dondurur: (ortalama loss, accuracy yuzdesi)
-    """
+    "veri kümesinden bir tur geçer , optimizer varsa ağırlıkları günceller yoksa tahmin yapar "
     training = optimizer is not None
     model.train(training)
 
@@ -51,7 +47,7 @@ def run_epoch(model, loader, criterion, optimizer=None, scaler=None):
             images = images.to(DEVICE, non_blocking=True)
             labels = labels.to(DEVICE, non_blocking=True)
 
-            # AMP: uygun islemleri 16 bit ile yapar (daha hizli, daha az VRAM)
+            "her foto için modelin tahminini alır ve kayıp hesaplar"
             with torch.autocast(device_type=DEVICE.type, enabled=USE_AMP):
                 outputs = model(images)
                 loss = criterion(outputs, labels)
@@ -62,7 +58,7 @@ def run_epoch(model, loader, criterion, optimizer=None, scaler=None):
                 scaler.step(optimizer)
                 scaler.update()
 
-            # Son batch daha kucuk olabilir, bu yuzden goruntu sayisiyla agirlikla
+            "hatayı ve doğruluğu toplar"
             total_loss += loss.item() * labels.size(0)
             correct += (outputs.argmax(dim=1) == labels).sum().item()
             total += labels.size(0)
@@ -71,7 +67,7 @@ def run_epoch(model, loader, criterion, optimizer=None, scaler=None):
 
 
 def save_history(history, name):
-    """Epoch sonuclarini CSV olarak kaydeder."""
+    "epoch sonuclarını csvye kaydeder"
     with open(RESULT_DIR / f"{name}_history.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=history[0].keys())
         writer.writeheader()
@@ -79,7 +75,7 @@ def save_history(history, name):
 
 
 def plot_history(history, name, title):
-    """Loss ve accuracy grafiklerini cizer."""
+    "matplotlib ile epoch sonuclarını çizer ve kaydeder"
     epochs = [row["epoch"] for row in history]
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
@@ -103,13 +99,7 @@ def plot_history(history, name, title):
 
 def fit(model, name, title, train_loader, val_loader, classes,
         criterion, optimizer, scheduler, epochs, on_epoch_start=None):
-    """
-    Modeli egitir. Her epoch sonunda gecmisi ve grafigi kaydeder;
-    en yuksek validation accuracy'ye sahip modeli models/ altina yazar.
-
-    on_epoch_start: istege bagli, her epoch basinda epoch numarasiyla cagrilir
-    (MobileNetV2'de dondurulmus katmanlari acmak icin kullaniyoruz).
-    """
+   
     MODEL_DIR.mkdir(exist_ok=True)
     RESULT_DIR.mkdir(exist_ok=True)
 
@@ -130,7 +120,7 @@ def fit(model, name, title, train_loader, val_loader, classes,
         train_loss, train_acc = run_epoch(model, train_loader, criterion, optimizer, scaler)
         val_loss, val_acc = run_epoch(model, val_loader, criterion)
 
-        # Validation loss iyilesmezse learning rate'i dusur
+        # validation loss iyilesmezse learning rate'i dusur
         scheduler.step(val_loss)
 
         seconds = time.time() - start
@@ -151,7 +141,7 @@ def fit(model, name, title, train_loader, val_loader, classes,
             f"Sure: {seconds:.0f} sn",
             flush=True
         )
-
+        #rekor kırılsa rekoru güncelle ve modeli eskisin üzerine kaydet
         if val_acc > best_val_acc:
             best_val_acc = val_acc
             torch.save(

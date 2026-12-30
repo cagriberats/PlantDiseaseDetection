@@ -9,23 +9,22 @@ from torch.utils.data import Dataset, DataLoader
 from torchvision import transforms
 
 
-# Proje ana dizini
+# proje ana dizin 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
-# Veri setinin bulunduğu klasör
+# veri seti
 DATASET_DIR = ROOT_DIR / "PlantVillage-Dataset"
 
-# Train, validation ve test CSV dosyaları
+# train , validation , test
 SPLIT_DIR = ROOT_DIR / "dataset" / "splits"
 
 
-# ImageNet normalizasyon değerleri
-# MobileNetV2 önceden eğitilmiş ağırlıklarıyla uyumludur.
+
 MEAN = [0.485, 0.456, 0.406]
 STD = [0.229, 0.224, 0.225]
 
 
-# Eğitim verileri için dönüşümler
+#eğitim
 train_transform = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.RandomHorizontalFlip(p=0.5),
@@ -40,8 +39,7 @@ train_transform = transforms.Compose([
 ])
 
 
-# Validation ve test için dönüşümler
-# Bu verilerde rastgele değişiklik yapmıyoruz.
+#validation ve test 
 eval_transform = transforms.Compose([
     transforms.Resize((224, 224)),
     transforms.ToTensor(),
@@ -55,14 +53,14 @@ class PlantDataset(Dataset):
         self.data = pd.read_csv(csv_file)
         self.transform = transform
 
-        # Sınıf isimlerini sayısal etiketlere dönüştür
+        # sınıf isimlerini sıralar
         self.classes = sorted(self.data["class_name"].unique())
-
+        # bu sıralanmış sınıf isimlerini sayısal etiketlere dönüştürür
         self.class_to_idx = {
             class_name: index
             for index, class_name in enumerate(self.classes)
         }
-
+    #veri setindeki foto sayısı
     def __len__(self):
         return len(self.data)
 
@@ -72,13 +70,10 @@ class PlantDataset(Dataset):
 
         image_path = DATASET_DIR / row["image_path"]
 
-        # Görüntüyü RGB formatında aç
         image = Image.open(image_path).convert("RGB")
 
-        # Sınıf ismini sayısal etikete dönüştür
         label = self.class_to_idx[row["class_name"]]
 
-        # Görüntü dönüşümlerini uygula
         if self.transform:
             image = self.transform(image)
 
@@ -95,7 +90,7 @@ def create_dataloaders(batch_size=32, num_workers=6):
         "batch_size": batch_size,
         "num_workers": num_workers,
         "pin_memory": torch.cuda.is_available(),
-        # Islemleri her epoch'ta yeniden baslatma (Windows'ta yavas)
+        # islemleri her epoch'ta yeniden baslatma 
         "persistent_workers": num_workers > 0,
     }
 
@@ -118,7 +113,7 @@ def create_dataloaders(batch_size=32, num_workers=6):
         transform=eval_transform
     )
 
-    # Sınıf eşleşmelerinin bütün kümelerde aynı olması gerekiyor.
+    # sınıf eşleşmelerinin bütün kümelerde aynı olması gerekiyor.
     assert train_dataset.classes == validation_dataset.classes
     assert train_dataset.classes == test_dataset.classes
 

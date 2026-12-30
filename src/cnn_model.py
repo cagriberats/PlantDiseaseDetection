@@ -7,28 +7,25 @@ class PlantCNN(nn.Module):
 
     def __init__(self, num_classes=38):
         super(PlantCNN, self).__init__()
-
+        #özellik çıkarımı 
         self.features = nn.Sequential(
 
-            # 1. Convolution Block
+          
             nn.Conv2d(3, 32, kernel_size=3, padding=1),
             nn.BatchNorm2d(32),
             nn.ReLU(),
             nn.MaxPool2d(2, 2),
 
-            # 2. Convolution Block
             nn.Conv2d(32, 64, kernel_size=3, padding=1),
             nn.BatchNorm2d(64),
             nn.ReLU(),
             nn.MaxPool2d(2, 2),
 
-            # 3. Convolution Block
             nn.Conv2d(64, 128, kernel_size=3, padding=1),
             nn.BatchNorm2d(128),
             nn.ReLU(),
             nn.MaxPool2d(2, 2),
 
-            # 4. Convolution Block
             nn.Conv2d(128, 256, kernel_size=3, padding=1),
             nn.BatchNorm2d(256),
             nn.ReLU(),
@@ -36,7 +33,7 @@ class PlantCNN(nn.Module):
 
             nn.AdaptiveAvgPool2d((1, 1))
         )
-
+        # karar verme katmanı 
         self.classifier = nn.Sequential(
             nn.Flatten(),
             nn.Linear(256, 128),

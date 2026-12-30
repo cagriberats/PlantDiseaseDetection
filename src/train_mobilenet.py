@@ -36,7 +36,7 @@ def main():
     if DEVICE.type == "cuda":
         print("GPU:", torch.cuda.get_device_name(0))
 
-    # Test kumesi egitimde kullanilmaz
+   
     train_loader, val_loader, _, classes = create_dataloaders(batch_size=BATCH_SIZE)
 
     print("Sinif sayisi:", len(classes))
@@ -48,7 +48,7 @@ def main():
 
     criterion = nn.CrossEntropyLoss()
 
-    # Dondurulmus parametrelerin gradyani olmadigi icin Adam onlari atlar
+    
     optimizer = optim.Adam(model.parameters(), lr=HEAD_LEARNING_RATE)
 
     scheduler = optim.lr_scheduler.ReduceLROnPlateau(
@@ -56,7 +56,7 @@ def main():
     )
 
     def start_finetuning(epoch):
-        """Asama 2'nin ilk epoch'unda tum katmanlari acar, lr'yi dusurur."""
+        "ilk 2 epochtan sonra dondurulmus katmanlari egitime ac"
         if epoch == FROZEN_EPOCHS + 1:
             set_backbone_trainable(model, True)
             for group in optimizer.param_groups:

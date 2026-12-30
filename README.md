@@ -21,7 +21,7 @@ Plant Disease Detection," *Frontiers in Plant Science*, 7:1419, 2016.
 | Parametre sayısı | 427 174 | 2 272 550 | – |
 
 Her model 10 devir (epoch), tek bir rastgele başlangıç değeriyle (seed 42) eğitilmiştir.
-Ayrıntılar ve sınırlılıklar raporda: [`rapor/Proje_Raporu_Taslak.docx`](rapor/Proje_Raporu_Taslak.docx)
+Ayrıntılar ve sınırlılıklar raporda: [`Proje_Raporu_Taslak.docx`](Proje_Raporu_Taslak.docx)
 
 ![Model karşılaştırması](results/model_comparison.png)
 
@@ -32,7 +32,7 @@ src/              Kodlar (aşağıdaki sırayla çalıştırılır)
 dataset/splits/   Train / validation / test listeleri
 models/           Eğitilmiş modeller (best_cnn_model.pth, best_mobilenet_model.pth)
 results/          Eğitim geçmişi, grafikler, test metrikleri, confusion matrix'ler
-rapor/            IEEE formatında proje raporu ve rapor şekilleri
+Proje_Raporu_Taslak.docx   IEEE formatında proje raporu
 ```
 
 ## Kurulum
@@ -63,7 +63,7 @@ Görüntüler `PlantVillage-Dataset/raw/color` altında, yaprak eşleşme dosyas
 | 2 | `python src/train_cnn.py` | Custom CNN'i sıfırdan eğitir (yaklaşık 11 dk) |
 | 3 | `python src/train_mobilenet.py` | MobileNetV2'yi iki aşamalı transfer learning ile eğitir (yaklaşık 14 dk) |
 | 4 | `python src/evaluate.py` | İki modeli test kümesinde değerlendirir, metrikleri ve grafikleri `results/` altına yazar |
-| 5 | `python src/report_figures.py` | Rapor şekillerini `rapor/sekiller/` altına üretir |
+| 5 | `python src/report_figures.py` | Rapor şekillerini `rapor/sekiller/` altına üretir (klasör depoda yoktur, şekiller raporun içindedir) |
 
 Eğitilmiş modeller depoda olduğu için 2. ve 3. adımlar atlanıp doğrudan 4. adım çalıştırılabilir.
 
