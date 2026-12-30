@@ -21,7 +21,7 @@ Plant Disease Detection," *Frontiers in Plant Science*, 7:1419, 2016.
 | Parametre sayısı | 427 174 | 2 272 550 | – |
 
 Her model 10 devir (epoch), tek bir rastgele başlangıç değeriyle (seed 42) eğitilmiştir.
-Ayrıntılar ve sınırlılıklar raporda: [`Proje_Raporu_Taslak.docx`](Proje_Raporu_Taslak.docx)
+Ayrıntılar ve sınırlılıklar raporda: [`Proje_Raporu.docx`](Proje_Raporu.docx)
 
 ![Model karşılaştırması](results/model_comparison.png)
 
@@ -32,7 +32,7 @@ src/              Kodlar (aşağıdaki sırayla çalıştırılır)
 dataset/splits/   Train / validation / test listeleri
 models/           Eğitilmiş modeller (best_cnn_model.pth, best_mobilenet_model.pth)
 results/          Eğitim geçmişi, grafikler, test metrikleri, confusion matrix'ler
-Proje_Raporu_Taslak.docx   IEEE formatında proje raporu
+Proje_Raporu.docx   IEEE formatında proje raporu
 ```
 
 ## Kurulum
